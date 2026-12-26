@@ -119,19 +119,57 @@ One agent solves a rush fulfillment lock; a brand-new session reuses the fix on 
 
 ---
 
-## Slide 8 — Honest Quality Note: Cold-Read Hit Decline & Indexing Lag
+## Slide 8 — Honest Quality Note: Cold-Read Hit Decline (First Reading — Superseded by Slides 8B–8C)
 
-We publish all three runs unfiltered because real systems show real bottlenecks — never spun:
+We publish all three runs unfiltered because real systems show real bottlenecks — never spun. This slide is the finding **as first reported**; the root-cause reading on it was then tested and **disproven** — see Slides 8B–8C:
 
 - **Honest Quality Finding — Repeat Cold-Read Hits Declined Across Runs:**
   - **`run_01`: `22/22` (100.0%)** -> **`run_02`: `14/22` (63.64%)** -> **`run_03`: `12/22` (54.55%)**.
   - In `run_03`, **`FAM-02` (`BP-450`) dropped to `0/3`** (all three repeats missed and fell back to Worker, down from `2/3` in `run_02` and `3/3` in `run_01`).
   - Across promoted families `FAM-03`..`FAM-09`, **early repeats missed while later repeats hit** (`1/2` each); unpromoted trap families `FAM-01` (`3/3`) and `FAM-10` (`2/2`) hit 100%.
-- **Measured Root Cause (Indexing / Retrieval Lag):**
+- **First Reading (Indexing / Retrieval Lag) — later disproven by the sealed experiment (Slide 8B):**
   - `memory_promote` moves approved fixes out of short-term memory into Collective Memories / Knowledge Base (`collective_memory_count: 0 -> 9 -> 18`, `knowledge_chunk_count: 15 -> 24 -> 33`).
   - Repeats arriving immediately after promotion — and as total datapack memories grew across repeated shifts (`memory_count: 148 -> 248 -> 329`) — experienced indexing and retrieval lag, falling back safely to Worker with zero bad closures.
 - **What Fixed Cleanly (`run_01` -> `run_02`/`run_03`):**
   - Fixing the `memory_get_all` parser (`memories`/`data`) and adding the 4-layer Meko-verified auditor chain took audits from **5/15** (`10` inconclusive) to **15/15** in both `run_02` and `run_03`.
+
+---
+
+## Slide 8B — The Sealed Experiment: What Actually Caused the Decline
+
+We sealed predictions **before** any run (2026-12-26, 13:03 EST) and ran four arms of the identical 36-ticket battery:
+
+| Arm | Setup | Sealed Prediction | Result |
+| --- | --- | --- | --- |
+| **A** | Fresh datapack, unmodified code | ≥ 18/22 if growth is the cause | **14/22 — FAILED** |
+| **B1** | Fresh datapack, shift-scoped queries | ≥ 18/22 | **14/22 — FAILED** |
+| **B2** | Scoped, datapack grown by B1 | ≥ 16/22 if scoping defeats growth | **14/22 — FAILED** |
+| **C** | Fresh datapack, 20 s settle + re-query | ≥ 18/22 if lag is the cause | **14/22 — FAILED** |
+
+- **Every arm landed on exactly `14/22`** with the identical per-family fingerprint as `run_02`. Growth: **rejected**. Lag: **rejected**.
+- **Receipt-proven mechanism:** the auditor's `memory_promote` gate **moves** each approved founder fix out of the memory bucket into the promoted Knowledge Base surface — and the cold path scored **0 hits from promoted surfaces in all 7 runs**. First repeat misses; its own never-promoted fallback record stays in memory; second repeat hits off the *first repeat*, not the founder.
+- **The control case:** trap families `FAM-01`/`FAM-10` (promotion rejected, fixes never moved) hit from the founder directly in every run.
+- **Confound disclosed:** `run_01`'s `22/22` ran pre-wiring code with **no promote gate at all** — the "decline" tracks the gate landing, not datapack growth. `FAM-02`'s `0/3` in `run_03` was variance (`2/3` in all four arms).
+
+---
+
+## Slide 8C — The Sealed Fix: Ask the Knowledge Base
+
+One variable changed (`crew/shift_runner_kbfix.py`): after `context_search` + `memory_search` miss, the cold reader makes **one explicit `knowledgebase_search`** and runs the unchanged selector over its rows. Predictions sealed 14:15 EST, before the runs:
+
+| Prediction | Result |
+| --- | --- |
+| **F1** (fresh datapack): hits **≥ 19/22** (baseline 14/22) | **`22/22` (100%) — PASS** |
+| Promoted-surface hits **> 0** (0 in all 7 prior runs) | **17 — PASS** |
+| First repeats sourced from the founder: **≥ 6 of 8** families | **10 of 10 — PASS, exceeded** |
+| Trap families unchanged (`3/3`, `2/2`, from memory) | **PASS** |
+| Auditor **15/15**; repeats beat first-time on tokens/steps | **PASS** (both runs) |
+| **F2** (grown datapack): **≥ 18/22**, no collapse | **`22/22` (100%) — PASS** |
+
+- **Efficiency with the fix:** repeats now save **-53.93% tokens** (F1) / **-54.10%** (F2) and **-57.14% steps** in both runs — every repeat on the 3-step cold-reuse path.
+- **Structural bonus:** no shadow copies — every non-trap repeat resolves from the **single audited, promoted founder record**, which is the design's claim, now actually true of the cold path.
+- **Documented, deliberately unfixed:** the tertiary fallback `memory_get_all(promoted=True)` returns rows under a `promoted_memories` key the collector never reads (0 rows) — recorded for a separate sealed repair; moot for the cold path.
+- **Lesson that generalizes:** if a promote gate moves records across surfaces, every read path must be re-pointed at the destination surface explicitly. A fallback that "also checks promoted" is not evidence it can see them.
 
 ---
 
@@ -201,5 +239,5 @@ python crew/test_shift_runner_offline.py
 - **36 synthetic tickets** (14 first-time, 22 differently worded repeats) + synthetic KB SOP playbook (`15` chunks).
 - **All 6 Meko surfaces verified `true`** (`conversations`, `memory`, `learning`, `knowledge`, `artifacts`, `decision tracing`).
 - **Final rehearsal `run_03` measured reductions (produced by the run, `track_token_usage` `111/111 OK`):** time **-26.70%**, tokens **-35.50%** (median **-52.29%**), steps **-31.14%** (median **7 -> 3**); **15/15 audits**, **9 promoted**, **3/3 traps blocked**.
-- **Transparent quality reporting:** all three runs published side-by-side (`run_01` 22/22 -> `run_02` 14/22 -> `run_03` 12/22 cold-read hits, with `FAM-02` `0/3` documented as measured indexing/retrieval lag).
+- **Transparent quality reporting:** all three runs published side-by-side (`run_01` 22/22 -> `run_02` 14/22 -> `run_03` 12/22 cold-read hits) — and the chapter after them: a sealed experiment that rejected our own first explanation (growth/lag), a receipt-proven promote-gate mechanism, and a sealed fix that restored **22/22 in fresh (F1) and grown (F2) datapacks** with **17 promoted-surface hits** (`docs/experiment-and-fix.md`).
 - **Clear decision-trace story & reproducible prototype:** 15 tamper-evident JSON traces + 2-minute walkthrough (`docs/explain-this-decision.md`) + one-command runner (`MIT License`, 100% synthetic data).

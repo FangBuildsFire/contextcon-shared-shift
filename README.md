@@ -53,7 +53,7 @@ Both `run_02` and final rehearsal `run_03` (`SHIFT-2026-1226-FULL-03`, `EXIT=0`,
 | Meko Surface | MCP Tools Exercised | Role in Shared Shift (`run_03` Final Rehearsal Verified) |
 | --- | --- | --- |
 | **1. Conversations** | `conversation_create`, `conversation_add_message`, `conversation_get` | Each seat writes its structured turn trace into an isolated, owner-scoped conversation; the auditor reads back the author conversation during verification. |
-| **2. Memory** | `memory_add`, `memory_search`, `memory_get_all`, `memory_get_by_id`, `context_search` | Worker publishes `[SHIFT-VERIFIED-FIX]` records scoped by `shift_id`; Cold Reader retrieves them cold from fresh sessions (`22/22` in `run_01`, `14/22` in `run_02`, `12/22` in `run_03`). |
+| **2. Memory** | `memory_add`, `memory_search`, `memory_get_all`, `memory_get_by_id`, `context_search` | Worker publishes `[SHIFT-VERIFIED-FIX]` records scoped by `shift_id`; Cold Reader retrieves them cold from fresh sessions (`22/22` in `run_01`, `14/22` in `run_02`, `12/22` in `run_03`; **`22/22` in both post-diagnosis fix runs `F1`/`F2`** — see *Post-Rehearsal* below). |
 | **3. Learning** | `memory_promote`, `selflearning_status`, `selflearning_shortfalls`, `selflearning_query_log`, `selflearning_verify` | Auditor approval is the learning gate: `9` verified first-time fixes promoted via `memory_promote` (`collective_memory_count: 9 -> 18` in `run_03`, up from `0 -> 9` in `run_02`), `3` fabricated-code traps blocked. Self-learning retrieval quality rose from **78%** to **83%** in `run_03` (up from **62%** pre-`run_02`) with `3/3` `selflearning_verify` replays OK. |
 | **4. Knowledge** | `knowledgebase_upload_document`, `knowledgebase_document_status`, `knowledgebase_search` | Synthetic support playbook (`crew/fixtures/support_playbook_synthetic.md`, 9,515 bytes, 15 chunks) is verified idempotently by SHA-256 (`already_uploaded: true` in `run_03`) and searched before solving by Intake (`36/36` hits) and Worker (`24/24` hits in `run_03`; `22/22` in `run_02`). |
 | **5. Artifacts** | `artifact_put`, `artifact_get` | Canonical JSON records for every intake, verified fix, cold-read application, and auditor verdict are stored content-addressed and byte-verified by SHA-256 (`15/15` auditor artifacts verified and read back). |
@@ -84,9 +84,24 @@ We report **all three** live runs against dedicated datapack `2477efac-25e7-40d8
 | **Meko MCP Tool Calls (Mean: First -> Repeat)** | 17.00 -> 10.18 (**-40.12%**) | 20.00 -> 14.45 (**-27.75%**; med 20.00 -> 12.00) | 20.00 -> 15.32 (**-23.40%**; med 20.00 -> 13.00) |
 | **Meko `track_token_usage` Calls** | 101/101 OK | 109/109 OK | **111/111 OK** |
 
+### Post-Rehearsal: The 14/22 Fingerprint, Diagnosed and Fixed (Runs `F1` / `F2`)
+
+The decline in the table above did not stay a footnote. We sealed an experiment against it (four arms: fresh datapack, scoped queries, grown datapack, settle/retry — **every arm landed on exactly 14/22** with the identical per-family fingerprint), read the mechanism out of the run receipts, then sealed a one-variable fix and ran it twice. Full arc, with the failed predictions printed next to the passing ones: **[docs/experiment-and-fix.md](docs/experiment-and-fix.md)** (primary sources in [`docs/experiment/`](docs/experiment/)).
+
+| Metric | Fix Run F1 (`SHIFT-EXP-F1`, fresh datapack) | Fix Run F2 (`SHIFT-EXP-F2`, same datapack grown by F1) |
+| --- | --- | --- |
+| **Exit / Status** | `EXIT=0` / `OK` | `EXIT=0` / `OK` |
+| **Repeat Cold-Read Hit Rate** | **22/22 (100%)** (sealed prediction ≥ 19/22) | **22/22 (100%)** (sealed prediction ≥ 18/22) |
+| **Hits Sourced from Promoted (KB) Surface** | **17** (0 in all 7 pre-fix runs) | **17** |
+| **First Repeats Sourced from Founder Record** | **10/10** | **10/10** |
+| **Auditor Verdicts Matched Expected** | **15/15** (9 promoted, 3 traps blocked) | **15/15** (9 promoted, 3 traps blocked) |
+| **Resolution Time (Mean: First -> Repeat)** | 8,268.94 -> 5,976.22 ms (**-27.73%**) | 9,413.65 -> 6,604.77 ms (**-29.84%**) |
+| **Total Tokens / Ticket (Mean: First -> Repeat)** | 1,050.93 -> 484.18 (**-53.93%**) | 1,054.93 -> 484.18 (**-54.10%**) |
+| **Crew Resolution Steps (Mean: First -> Repeat)** | 7.00 -> 3.00 (**-57.14%**) | 7.00 -> 3.00 (**-57.14%**) |
+
 ### Honest Quality Note & Reading of All Three Runs
 
-- **Honest quality finding — repeat cold-read hits declined across runs:** **`run_01`: 22/22 (100.0%)** -> **`run_02`: 14/22 (63.64%)** -> **`run_03`: 12/22 (54.55%)**. This is **measured indexing and retrieval lag** on the shared datapack after wiring real `memory_promote` and the Knowledge Base (`collective_memory_count: 0 -> 9 -> 18`, `knowledge_chunk_count: 15 -> 24 -> 33`, `memory_count: 148 -> 248 -> 329`). Because `memory_promote` moves approved founder fixes out of active short-term memory into Collective Memories / Knowledge Base, **early repeats in a shift miss while later repeats hit** after indexing catches up. In `run_03`, **`FAM-02` (`BP-450`) was `0/3`** (all three repeats missed and fell back safely to Worker, down from `2/3` in `run_02` and `3/3` in `run_01`), promoted families `FAM-03`..`FAM-09` each hit `1/2`, and unpromoted trap families `FAM-01` (`3/3`) and `FAM-10` (`2/2`) hit 100%. Even counting all 10 fallback misses against the repeat group in `run_03`, repeat tickets still cut **mean time by 26.70%**, **mean tokens by 35.50%**, and **mean steps by 31.14%**, with **repeat medians** holding at **3.00 steps** and **505.0 tokens** (vs 7.00 steps and 1,058.5 tokens first-time).
+- **Honest quality finding — repeat cold-read hits declined across runs, and our first explanation of it was wrong:** **`run_01`: 22/22 (100.0%)** -> **`run_02`: 14/22 (63.64%)** -> **`run_03`: 12/22 (54.55%)**. We initially read this as indexing/retrieval lag as memory accumulated. A sealed experiment (four arms, predictions locked before any run) **rejected both the growth hypothesis and the lag hypothesis**: fresh datapacks, scoped queries, and a settle/retry all reproduced exactly **14/22** with the identical per-family fingerprint. The receipts show the real mechanism: the learning gate's `memory_promote` **moves** each approved founder fix out of the memory bucket into the promoted Knowledge Base surface, and the cold path scored **0 hits from promoted surfaces in all 7 pre-fix runs** — so each family's first repeat missed, and its second repeat hit off the first repeat's own never-promoted fallback record. (The trap families `FAM-01`/`FAM-10`, whose fixes were never promoted, hit from the founder directly in every run — the control case. `run_01`'s 22/22 is also confounded: it ran pre-wiring code with no promote gate at all.) The sealed one-variable fix — an explicit `knowledgebase_search` stage in the cold path (`crew/shift_runner_kbfix.py`) — restored **22/22 in a fresh datapack (F1) and 22/22 again after growth (F2)**, with **17 promoted-surface hits** and every non-trap repeat resolving from the single audited founder record. Even at its worst (`run_03`, all 10 fallback misses counted against the repeat group), repeat tickets still cut **mean time by 26.70%**, **mean tokens by 35.50%**, and **mean steps by 31.14%**, with **repeat medians** holding at **3.00 steps** and **505.0 tokens** (vs 7.00 steps and 1,058.5 tokens first-time). Full chapter: [docs/experiment-and-fix.md](docs/experiment-and-fix.md).
 - **What broke in Run 01 and stayed fixed in Run 02 & Run 03:** Run 01 proved 100% repeat cold-read reuse (`22/22`, `-49.79%` tokens, `-57.14%` steps), but the auditor returned `VERIFICATION_INCONCLUSIVE_GROUND_TRUTH_MISSING` on **10 of 15** audited tickets because live Meko `memory_get_all` returns `{"memories": [{"data": ...}]}` rather than `{"results": [{"memory": ...}]}` and unscoped searches competed across rows. Fixing the parser and adding a four-layer Meko-verified retrieval chain brought both `run_02` and final rehearsal `run_03` to **15/15 expected verdicts** with **15/15 SHA-256 artifact verifications**.
 
 ---
@@ -137,9 +152,16 @@ python crew/test_shift_runner_offline.py
 │   ├── demo-script.md                 # Under-5-minute narrated demo script & recording checklist
 │   ├── explain-this-decision.md       # Challenge 07 2-minute plain-English walkthrough & 15-trace ledger
 │   ├── human-in-the-loop.md           # Auditor approval gate (only approved fixes promoted to memory)
+│   ├── experiment-and-fix.md          # The cold-hit decline: sealed experiment, diagnosed cause, sealed fix (F1/F2)
+│   ├── experiment/                    # Primary sources: sealed briefs + graded results for the experiment & the fix
+│   │   ├── BRIEF.md                   # Cold-hit experiment brief (predictions locked 13:03 EST)
+│   │   ├── RESULTS.md                 # Experiment results: H1/H2 rejected, mechanism receipt-proven
+│   │   ├── FIX-BRIEF.md               # Fix attempt brief (predictions locked 14:15 EST)
+│   │   └── FIX-RESULTS.md             # Fix results: 22/22 in F1 and F2, all predictions passed
 │   └── presentation.md                # Slide-deck source (Markdown convertible to PDF)
 └── crew/                              # Crew scripts, shift runner, synthetic fixtures & offline tests
     ├── shift_runner.py                # One-command 36-ticket shift orchestrator
+    ├── shift_runner_kbfix.py          # Fix variant: cold path adds an explicit knowledgebase_search stage (see docs/experiment-and-fix.md)
     ├── intake.py                      # Seat 1: Intake (Fang)
     ├── worker.py                      # Seat 2: Worker (Flint)
     ├── cold_reader.py                 # Seat 3: Cold Reader (Fresh Session)
@@ -165,6 +187,7 @@ python crew/test_shift_runner_offline.py
 - **[Presentation Deck (PDF-Ready Markdown)](docs/presentation.md)** — 12-slide outline covering problem, design, six Meko surfaces, comparison table, decision-trace story, and human-in-the-loop gate.
 - **[Explain This Decision (2-Minute Walkthrough)](docs/explain-this-decision.md)** — Plain-English guide to how the auditor caught `CF-7125` vs `CF-6125`, verified cold-read reuse, and logged all 15 decision traces.
 - **[Human-in-the-Loop Approval Gate](docs/human-in-the-loop.md)** — How auditor verification gates `memory_promote` so only approved fixes become durable collective memory.
+- **[The Cold-Hit Decline: Experiment & Fix](docs/experiment-and-fix.md)** — The full post-rehearsal chapter: the sealed experiment that rejected the growth and lag hypotheses, the receipt-proven promote-gate mechanism, the `run_01` confound, the sealed one-variable fix, and the F1/F2 results (22/22, fresh and grown). Primary sources: [`docs/experiment/`](docs/experiment/).
 
 ---
 
