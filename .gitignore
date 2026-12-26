@@ -1,0 +1,39 @@
+# Secrets, API keys, and local credentials
+keys/
+secrets/
+*.key
+*.pem
+*.p12
+.env
+.env.*
+*token*.txt
+*secret*
+
+# Python bytecode, virtualenvs, and test caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Logs and local runtime artifacts
+logs/
+*.log
+*.tmp
+receipt_datapack.json
+datapack.local.json
+shift_runs/latest/
+shift_runs/local_*/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

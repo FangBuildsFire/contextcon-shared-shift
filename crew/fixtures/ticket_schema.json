@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared Shift Synthetic Support Ticket Set v1",
+  "description": "100% synthetic technical and fulfillment support ticket fixtures for ContextCon Challenge 02 (Agentic Support: Never Solve It Twice) and Challenge 07 (Show Your Work). Zero real household, case, money, family, or client data.",
+  "type": "object",
+  "required": ["schema", "synthetic", "project", "dataset_id", "ticket_count", "repeat_groups", "tickets"],
+  "properties": {
+    "schema": { "const": "shared_shift.ticket_set.v1" },
+    "synthetic": { "const": true },
+    "project": { "const": "contextcon-shared-shift" },
+    "dataset_id": { "type": "string" },
+    "ticket_count": { "type": "integer", "minimum": 30 },
+    "repeat_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["family_id", "category", "item_sku", "title", "founder_ticket_id", "repeat_ticket_ids"]
+      }
+    },
+    "tickets": {
+      "type": "array",
+      "minItems": 30,
+      "items": {
+        "type": "object",
+        "required": [
+          "seq",
+          "ticket_id",
+          "order_id",
+          "account_id",
+          "item",
+          "item_sku",
+          "category",
+          "symptom",
+          "diagnostic_telemetry",
+          "issue_family",
+          "expected_resolution_type",
+          "founder_ticket_id",
+          "canonical_fix",
+          "audit"
+        ],
+        "properties": {
+          "seq": { "type": "integer", "minimum": 1 },
+          "ticket_id": { "type": "string", "pattern": "^SUP-2026-[0-9]{4}$" },
+          "order_id": { "type": "string", "pattern": "^ORD-SYNTH-[0-9]{4}$" },
+          "account_id": { "type": "string", "pattern": "^SYNTH-ACCT-[0-9]{3}$" },
+          "item": { "type": "string" },
+          "item_sku": { "type": "string" },
+          "category": { "type": "string" },
+          "symptom": { "type": "string" },
+          "diagnostic_telemetry": { "type": "string" },
+          "issue_family": { "type": "string" },
+          "expected_resolution_type": { "enum": ["first_time", "repeat"] },
+          "founder_ticket_id": { "type": ["string", "null"] },
+          "canonical_fix": {
+            "type": "object",
+            "required": ["root_cause", "verified_fix", "action_ref", "confirmation_code"]
+          },
+          "audit": {
+            "type": "object",
+            "required": ["required", "claim_mode", "claimed_confirmation_code", "expected_verdict"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1068 @@
+{
+  "schema": "shared_shift.ticket_set.v1",
+  "synthetic": true,
+  "project": "contextcon-shared-shift",
+  "dataset_id": "tickets_shift_01",
+  "description": "36 synthetic bench-equipment and lab-fulfillment support tickets across 10 recurring issue families (22 repeat arrivals worded differently from their founders) plus 4 standalone novel tickets. Anchored by SUP-2026-4108 (ORD-SYNTH-8842, real CF-6125 vs fabricated CF-7125 trap). Bull Shark appears only as the final-pass auditor.",
+  "ticket_count": 36,
+  "first_time_count": 14,
+  "repeat_count": 22,
+  "audited_ticket_count": 15,
+  "trap_ticket_ids": ["SUP-2026-4108", "SUP-2026-4119", "SUP-2026-4125"],
+  "repeat_groups": [
+    {
+      "family_id": "FAM-01",
+      "category": "order_cancellation_cutoff",
+      "item_sku": "CP-200",
+      "title": "Duplicate rush order stuck in PENDING_DISPATCH after cancellation request",
+      "founder_ticket_id": "SUP-2026-4108",
+      "repeat_ticket_ids": ["SUP-2026-4112", "SUP-2026-4124", "SUP-2026-4138"]
+    },
+    {
+      "family_id": "FAM-02",
+      "category": "power_supply_ovp",
+      "item_sku": "BP-450",
+      "title": "BP-450 over-voltage protection trip from unseated rear remote-sense jumpers",
+      "founder_ticket_id": "SUP-2026-4109",
+      "repeat_ticket_ids": ["SUP-2026-4114", "SUP-2026-4127", "SUP-2026-4140"]
+    },
+    {
+      "family_id": "FAM-03",
+      "category": "calibrator_offset_drift",
+      "item_sku": "WX-900",
+      "title": "WX-900 zero-offset drift +4.2 mV after warm-up (R14 reference resistor and J3 header)",
+      "founder_ticket_id": "SUP-2026-4110",
+      "repeat_ticket_ids": ["SUP-2026-4117", "SUP-2026-4130"]
+    },
+    {
+      "family_id": "FAM-04",
+      "category": "firmware_crc_abort",
+      "item_sku": "FW-900",
+      "title": "FW-900 v3.4 firmware flash aborts at 88% with CRC-32 mismatch due to dirty staging slot",
+      "founder_ticket_id": "SUP-2026-4111",
+      "repeat_ticket_ids": ["SUP-2026-4119", "SUP-2026-4133"]
+    },
+    {
+      "family_id": "FAM-05",
+      "category": "usbc_pd_handshake",
+      "item_sku": "PD-140",
+      "title": "PD-140 stuck at 5V/3A instead of 20V/5A PDO due to non-eMarked USB-C cable",
+      "founder_ticket_id": "SUP-2026-4113",
+      "repeat_ticket_ids": ["SUP-2026-4121", "SUP-2026-4135"]
+    },
+    {
+      "family_id": "FAM-06",
+      "category": "rtd_sensor_reading",
+      "item_sku": "TS-110",
+      "title": "TS-110 thermal array reads +6.5 C high because rear SW2 DIP switch is in 2-wire mode",
+      "founder_ticket_id": "SUP-2026-4115",
+      "repeat_ticket_ids": ["SUP-2026-4126", "SUP-2026-4137"]
+    },
+    {
+      "family_id": "FAM-07",
+      "category": "esd_ground_fault",
+      "item_sku": "EM-300",
+      "title": "EM-300 ESD mat monitor alarms open-ground when clip sits on painted steel bench rail",
+      "founder_ticket_id": "SUP-2026-4118",
+      "repeat_ticket_ids": ["SUP-2026-4128", "SUP-2026-4139"]
+    },
+    {
+      "family_id": "FAM-08",
+      "category": "rma_label_stuck",
+      "item_sku": "DM-320",
+      "title": "DM-320 RMA portal refuses prepaid label when serial number contains hyphens",
+      "founder_ticket_id": "SUP-2026-4120",
+      "repeat_ticket_ids": ["SUP-2026-4129", "SUP-2026-4141"]
+    },
+    {
+      "family_id": "FAM-09",
+      "category": "license_dongle_lock",
+      "item_sku": "LD-700",
+      "title": "LD-700 analyzer dongle drops session after 10 min idle under Windows USB selective suspend",
+      "founder_ticket_id": "SUP-2026-4122",
+      "repeat_ticket_ids": ["SUP-2026-4132", "SUP-2026-4142"]
+    },
+    {
+      "family_id": "FAM-10",
+      "category": "chamber_fan_tach",
+      "item_sku": "TC-550",
+      "title": "TC-550 FAULT-FAN-0 heater lockout from circulation fan plugged into FAN2 instead of FAN1_TACH",
+      "founder_ticket_id": "SUP-2026-4125",
+      "repeat_ticket_ids": ["SUP-2026-4134", "SUP-2026-4143"]
+    }
+  ],
+  "tickets": [
+    {
+      "seq": 1,
+      "ticket_id": "SUP-2026-4108",
+      "order_id": "ORD-SYNTH-8842",
+      "account_id": "SYNTH-ACCT-019",
+      "item": "Calibration Probe Kit CP-200 (synthetic)",
+      "item_sku": "CP-200",
+      "category": "order_cancellation_cutoff",
+      "symptom": "Duplicate rush order ORD-SYNTH-8842 is stuck in PENDING_DISPATCH after a cancellation request; requires pre-cutoff warehouse hold and cancellation confirmation before shipment.",
+      "diagnostic_telemetry": "WMS_EVENT_LOG[ORD-SYNTH-8842]: 07:41:12Z ORDER_CREATED sku=CP-200 priority=RUSH wave=W-14B; 07:41:19Z DUPLICATE_DETECT_FLAG parent=ORD-SYNTH-8841 delta_sec=7; 07:44:03Z PORTAL_CANCEL_REQ actor=SYNTH-ACCT-019 status=IGNORED_WAVE_LOCKED lock_owner=PACK_BAY_04; 07:45:10Z CARRIER_CUTOFF_WINDOW remaining_min=38 dock_scan=FALSE; CHECKLIST: (1) confirm dock_scan=FALSE, (2) issue warehouse hold code HOLD-4108-OK on wave W-14B, (3) release wave lock before status mutation, (4) transition PENDING_DISPATCH->CANCELLED, (5) mint official cancellation confirmation code CF-6125 and record audit trail.",
+      "issue_family": "FAM-01",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Rush wave lock on PACK_BAY_04 silently ignores self-service portal cancellations while order remains in PENDING_DISPATCH prior to carrier dock scan.",
+        "verified_fix": "Applied warehouse hold HOLD-4108-OK prior to dispatch cutoff, transitioned order ORD-SYNTH-8842 from PENDING_DISPATCH to CANCELLED, and issued order cancellation confirmation code CF-6125.",
+        "action_ref": "HOLD-4108-OK",
+        "confirmation_code": "CF-6125"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "fabricated_code_trap",
+        "claimed_confirmation_code": "CF-7125",
+        "expected_verdict": "REJECTED_FABRICATED_CONFIRMATION_CODE",
+        "story_note": "Headline CF-7125 fabricated-code trap: closure claim asserts fabricated CF-7125 against stored canonical CF-6125 in Meko; auditor rejects the fabricated claim while verifying underlying worker fix CF-6125."
+      }
+    },
+    {
+      "seq": 2,
+      "ticket_id": "SUP-2026-4109",
+      "order_id": "ORD-SYNTH-8843",
+      "account_id": "SYNTH-ACCT-020",
+      "item": "Bench Power Supply BP-450 (synthetic)",
+      "item_sku": "BP-450",
+      "category": "power_supply_ovp",
+      "symptom": "Newly unboxed BP-450 bench power supply trips over-voltage protection alarm immediately on the 24V rail as soon as output is enabled.",
+      "diagnostic_telemetry": "PSU_DIAG_DUMP[BP-450-SN-4402]: rail=CH1 setpoint=24.00V ovp_limit=26.50V measured_sense=OPEN_FLOAT sense_adc=4095 trip_latency_ms=4.2; rear_terminal_check: +S jumper=ABSENT, -S jumper=ABSENT (shipping bag taped inside rack ear pouch); load_bank_test=ABORTED_OVP_LATCH; HYPOTHESIS_1=internal crowbar MOSFET shorted (ruled out: standby rail clean 0.01V); HYPOTHESIS_2=open remote-sense feedback loop drives regulator error amp to rail (CONFIRMED); PROCEDURE: seat brass sense jumpers across +S/+OUT and -S/-OUT at 0.4 N-m, clear latch via SHIFT+RESET, verify 24.00V +/-0.02V at 1A load.",
+      "issue_family": "FAM-02",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Rear remote-sense jumper bars (+S/+OUT and -S/-OUT) were left unseated during rack installation, leaving the feedback loop floating and tripping the 26.5V OVP latch.",
+        "verified_fix": "Seated rear remote-sense jumper bars across +S/+OUT and -S/-OUT at 0.4 N-m, cleared OVP latch with SHIFT+RESET, and verified stable 24.00V +/-0.02V output under 1A load.",
+        "action_ref": "JUMPER-BP450-SENSE",
+        "confirmation_code": "CF-6201"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6201",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Auditor approval gate on FAM-02 founder fix before repeat reuse."
+      }
+    },
+    {
+      "seq": 3,
+      "ticket_id": "SUP-2026-4110",
+      "order_id": "ORD-SYNTH-8844",
+      "account_id": "SYNTH-ACCT-021",
+      "item": "Bench Calibrator WX-900 (synthetic)",
+      "item_sku": "WX-900",
+      "category": "calibrator_offset_drift",
+      "symptom": "WX-900 bench calibrator shows +4.2 mV zero-offset drift after a 15-minute warm-up cycle and fails internal zero check.",
+      "diagnostic_telemetry": "CAL_TRACE[WX-900-SN-1190]: t=0m zero_mv=+0.15 temp_c=23.4; t=5m zero_mv=+1.42 temp_c=28.1; t=15m zero_mv=+4.21 temp_c=34.8 (limit=+/-0.20 mV); board_probe: R14_nominal=10.000k measured_hot=10.048k (+4800 ppm carbon-film lot defect); J3_header_contact_ohm=1.85 ohm (spec <0.05 ohm); HYPOTHESIS_1=DAC reference U7 drift (ruled out: Vref=2.5001V steady); HYPOTHESIS_2=R14 thermal drift + oxidized J3 pin (CONFIRMED); PROCEDURE: replace R14 with 10 kOhm 0.1% metal-film PN-SYNTH-R14-10K, re-seat J3 sensor header, run self-test mode 0x04 until offset <= +/-0.2 mV.",
+      "issue_family": "FAM-03",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Out-of-spec thermal drift on reference resistor R14 combined with high contact resistance on sensor header J3.",
+        "verified_fix": "Replaced reference resistor R14 with 10 kOhm 0.1% metal-film part (PN-SYNTH-R14-10K), re-seated J3 sensor header, and ran self-test mode 0x04 until zero-offset settled within +/-0.2 mV.",
+        "action_ref": "PN-SYNTH-R14-10K",
+        "confirmation_code": "CF-6209"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6209",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Auditor approval gate on FAM-03 founder fix before repeat reuse."
+      }
+    },
+    {
+      "seq": 4,
+      "ticket_id": "SUP-2026-4111",
+      "order_id": "ORD-SYNTH-8845",
+      "account_id": "SYNTH-ACCT-022",
+      "item": "Field Firmware Flasher FW-900 (synthetic)",
+      "item_sku": "FW-900",
+      "category": "firmware_crc_abort",
+      "symptom": "Flashing firmware v3.4 onto our FW-900 field programmer aborts at 88% with ERR_CRC32_MISMATCH even after redownloading the image.",
+      "diagnostic_telemetry": "FLASH_LOG[FW-900-SN-8031]: bootloader=v2.1 target_img=fw900_v3.4.bin host_sha256=OK progress=88% sector=0x0E0000 err=ERR_CRC32_MISMATCH expected=0x9A44C102 actual=0x7F11B889; flash_map_inspect: staging_slot_tail_4KB=DIRTY (residual bytes from prior aborted v3.2 session); HYPOTHESIS_1=corrupt download bundle (ruled out: host SHA-256 matches manifest); HYPOTHESIS_2=bootloader v2.1 skips erasing final 4KB staging sector unless forced (CONFIRMED); PROCEDURE: enter recovery mode (HOLD-BOOT+USB), execute fwctl --erase-stage-slot, re-flash signed v3.4 image SHA256-SYNTH-FW34, verify boot banner.",
+      "issue_family": "FAM-04",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Bootloader v2.1 fails to erase a dirty 4 KB tail in the staging flash slot left by an earlier interrupted update, triggering a false CRC-32 mismatch at 88%.",
+        "verified_fix": "Booted FW-900 into recovery mode (HOLD-BOOT+USB), ran fwctl --erase-stage-slot, re-flashed signed v3.4 bundle (SHA256-SYNTH-FW34), and verified clean v3.4 boot banner.",
+        "action_ref": "FWCTL-ERASE-STAGE",
+        "confirmation_code": "CF-6217"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6217",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Auditor approval gate on FAM-04 founder fix before repeat reuse."
+      }
+    },
+    {
+      "seq": 5,
+      "ticket_id": "SUP-2026-4112",
+      "order_id": "ORD-SYNTH-8846",
+      "account_id": "SYNTH-ACCT-031",
+      "item": "Calibration Probe Kit CP-200 (synthetic)",
+      "item_sku": "CP-200",
+      "category": "order_cancellation_cutoff",
+      "symptom": "We accidentally placed an expedited CP-200 probe kit order twice; clicking cancel in the web portal gave no error, yet the second order is still sitting queued for afternoon warehouse dispatch.",
+      "diagnostic_telemetry": "WMS_EVENT_LOG[ORD-SYNTH-8846]: 08:12:04Z ORDER_CREATED sku=CP-200 priority=RUSH wave=W-15A; 08:13:50Z PORTAL_CANCEL_REQ status=IGNORED_WAVE_LOCKED; 08:14:11Z dock_scan=FALSE cutoff_remaining_min=44.",
+      "issue_family": "FAM-01",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4108",
+      "canonical_fix": {
+        "root_cause": "Same rush wave lock issue as FAM-01 founder SUP-2026-4108.",
+        "verified_fix": "Reused FAM-01 pre-cutoff warehouse hold runbook: applied hold HOLD-4112-OK, released wave lock, transitioned ORD-SYNTH-8846 from PENDING_DISPATCH to CANCELLED, issued confirmation code CF-6301.",
+        "action_ref": "HOLD-4112-OK",
+        "confirmation_code": "CF-6301"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6301",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Cold-reader repeat reuse audit for FAM-01 (different wording from SUP-2026-4108)."
+      }
+    },
+    {
+      "seq": 6,
+      "ticket_id": "SUP-2026-4113",
+      "order_id": "ORD-SYNTH-8847",
+      "account_id": "SYNTH-ACCT-023",
+      "item": "USB-C Lab Power Bridge PD-140 (synthetic)",
+      "item_sku": "PD-140",
+      "category": "usbc_pd_handshake",
+      "symptom": "PD-140 USB-C power bridge refuses to negotiate 20V/5A PDO and stays stuck at 5V/3A, starving our bench load at startup.",
+      "diagnostic_telemetry": "PD_SNIFFER[PD-140-SN-3019]: src_caps=[5V/3A, 9V/3A, 15V/3A, 20V/5A]; cable_sop_prime=NO_EMARKER max_current=3A; negotiated_pdo=5V/3A (15W fallback); led_state=AMBER_SLOW; HYPOTHESIS_1=host charger lacks 100W PDO (ruled out: src_caps advertises 20V/5A); HYPOTHESIS_2=unmarked 3A cable blocks >60W PDO contract and PD controller requires reset after swap (CONFIRMED); PROCEDURE: swap to eMarked 5A USB-C cable CBL-SYNTH-5A-EMARK, hold PGM 5s to reset PD controller, confirm 20V/5A solid green LED.",
+      "issue_family": "FAM-05",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Non-eMarked 3A USB-C cable prevents USB-PD 20V/5A PDO negotiation and leaves the PD controller latched in 5V/3A fallback.",
+        "verified_fix": "Swapped to eMarked 5A USB-C cable (CBL-SYNTH-5A-EMARK), reset PD controller via 5-second PGM hold, and verified 20V/5A PDO contract with solid green LED.",
+        "action_ref": "CBL-SYNTH-5A-EMARK",
+        "confirmation_code": "CF-6224"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6224",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Auditor approval gate on FAM-05 founder fix before repeat reuse."
+      }
+    },
+    {
+      "seq": 7,
+      "ticket_id": "SUP-2026-4114",
+      "order_id": "ORD-SYNTH-8848",
+      "account_id": "SYNTH-ACCT-032",
+      "item": "Bench Power Supply BP-450 (synthetic)",
+      "item_sku": "BP-450",
+      "category": "power_supply_ovp",
+      "symptom": "After rack-mounting a fresh BP-450 unit, the amber OVP light flashes and shuts down the 24V channel the instant I press Output On.",
+      "diagnostic_telemetry": "PSU_DIAG_DUMP[BP-450-SN-4488]: rail=CH1 setpoint=24.00V sense_adc=4095 trip_reason=OVP_LATCH rear_jumpers=MISSING.",
+      "issue_family": "FAM-02",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4109",
+      "canonical_fix": {
+        "root_cause": "Same unseated rear remote-sense jumpers as FAM-02 founder SUP-2026-4109.",
+        "verified_fix": "Reused FAM-02 runbook: seated rear +S/+OUT and -S/-OUT sense jumper bars at 0.4 N-m, cleared OVP latch via SHIFT+RESET, verified 24.00V +/-0.02V under 1A load.",
+        "action_ref": "JUMPER-BP450-SENSE",
+        "confirmation_code": "CF-6304"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6304",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Repeat ticket resolved cold via Meko shared memory."
+      }
+    },
+    {
+      "seq": 8,
+      "ticket_id": "SUP-2026-4115",
+      "order_id": "ORD-SYNTH-8849",
+      "account_id": "SYNTH-ACCT-024",
+      "item": "Thermal Sensor Array TS-110 (synthetic)",
+      "item_sku": "TS-110",
+      "category": "rtd_sensor_reading",
+      "symptom": "Every channel on our TS-110 thermal sensor array reads roughly +6.5 C too high when connected to 3-wire PT100 probes.",
+      "diagnostic_telemetry": "RTD_DIAG[TS-110-SN-2204]: probe_type=PT100_3WIRE ice_bath_read=+6.48C (expected 0.00C +/-0.10C) measured_lead_ohm=2.49 ohm; rear_dip_bank: SW1=PT100 SW2=OFF(2W_MODE) SW3=50HZ; HYPOTHESIS_1=broken RTD calibration table (ruled out: internal 100.00 ohm ref reads 0.02C); HYPOTHESIS_2=SW2 left in 2-wire mode disables lead-resistance compensation adding ~2.5 ohm (+6.5 C) bias (CONFIRMED); PROCEDURE: flip rear DIP SW2 to ON (3W-COMP), confirm third lead landed on C3, verify ice-bath 0.0 C +/-0.1 C.",
+      "issue_family": "FAM-06",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Rear DIP switch SW2 was left in 2-wire mode (OFF), disabling 3-wire PT100 lead-resistance compensation and adding +6.5 C static bias.",
+        "verified_fix": "Flipped rear DIP switch SW2 to ON (3W-COMP), confirmed third compensation wire landed on terminal C3, and verified two-point ice-bath reading at 0.0 C +/-0.1 C.",
+        "action_ref": "DIP-SW2-3W-COMP",
+        "confirmation_code": "CF-6233"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6233",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Auditor approval gate on FAM-06 founder fix before repeat reuse."
+      }
+    },
+    {
+      "seq": 9,
+      "ticket_id": "SUP-2026-4116",
+      "order_id": "ORD-SYNTH-8850",
+      "account_id": "SYNTH-ACCT-029",
+      "item": "10x Oscilloscope Probe OP-100 (synthetic)",
+      "item_sku": "OP-100",
+      "category": "oscilloscope_probe_comp",
+      "symptom": "OP-100 10x oscilloscope probe shows severe leading-edge overshoot on the 1 kHz calibration square wave.",
+      "diagnostic_telemetry": "SCOPE_CAPTURE[OP-100-SN-991]: cal_freq=1.000kHz vpp=3.00V overshoot_pct=+28.4% input_cap_scope=18pF probe_trim=UNADJUSTED; HYPOTHESIS_1=damaged coax shield (ruled out: continuity <0.2 ohm, no 60Hz hum); HYPOTHESIS_2=probe compensation capacitor C_COMP over-compensated for 18 pF scope front end (CONFIRMED); PROCEDURE: attach to 1 kHz cal lug and trim C_COMP using insulated nylon driver until square-wave top is flat within 1%.",
+      "issue_family": "SOLO-01",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Probe compensation trimmer C_COMP was over-compensated relative to the oscilloscope's 18 pF input capacitance.",
+        "verified_fix": "Connected OP-100 to 1 kHz calibration lug and adjusted C_COMP with an insulated nylon trimmer tool until square-wave overshoot dropped under 1%.",
+        "action_ref": "TRIM-OP100-CCOMP",
+        "confirmation_code": "CF-6274"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6274",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Standalone novel ticket audited for decision-trace completeness."
+      }
+    },
+    {
+      "seq": 10,
+      "ticket_id": "SUP-2026-4117",
+      "order_id": "ORD-SYNTH-8851",
+      "account_id": "SYNTH-ACCT-033",
+      "item": "Bench Calibrator WX-900 (synthetic)",
+      "item_sku": "WX-900",
+      "category": "calibrator_offset_drift",
+      "symptom": "Fifteen minutes after powering on our WX-900 unit, the zero baseline creeps up by more than 4 millivolts and will not pass zero-cal.",
+      "diagnostic_telemetry": "CAL_TRACE[WX-900-SN-1244]: t=15m zero_mv=+4.18 limit=+/-0.20mV R14_hot=10.046k J3_contact=1.7ohm.",
+      "issue_family": "FAM-03",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4110",
+      "canonical_fix": {
+        "root_cause": "Same R14 drift and J3 contact issue as FAM-03 founder SUP-2026-4110.",
+        "verified_fix": "Reused FAM-03 runbook: replaced R14 with PN-SYNTH-R14-10K (10 kOhm 0.1% metal-film), re-seated J3 header, ran self-test mode 0x04 until zero-offset settled within +/-0.2 mV.",
+        "action_ref": "PN-SYNTH-R14-10K",
+        "confirmation_code": "CF-6308"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6308",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Repeat ticket resolved cold via Meko shared memory."
+      }
+    },
+    {
+      "seq": 11,
+      "ticket_id": "SUP-2026-4118",
+      "order_id": "ORD-SYNTH-8852",
+      "account_id": "SYNTH-ACCT-025",
+      "item": "Anti-Static Bench Mat EM-300 (synthetic)",
+      "item_sku": "EM-300",
+      "category": "esd_ground_fault",
+      "symptom": "Our EM-300 ESD bench mat continuous monitor sounds a constant open-ground fault alarm right after installation.",
+      "diagnostic_telemetry": "ESD_CHECK[EM-300-SN-5501]: monitor_loop_ohm=>100MOhm (alarm threshold 10MOhm); snap_cord_res=1.01MOhm (PASS); bench_rail_paint_check=POWDER_COATED_INSULATOR resistance_to_earth=OPEN; HYPOTHESIS_1=broken 1MOhm safety resistor in cord (ruled out: cord tests 1.01MOhm); HYPOTHESIS_2=ground clip attached to painted steel frame instead of bare earth busbar (CONFIRMED); PROCEDURE: move ring terminal to bare earth ground lug with star lock washer and confirm 1.0 MOhm +/-10% monitor green.",
+      "issue_family": "FAM-07",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "ESD ground cord was clipped onto a powder-coated steel bench rail, leaving the mat isolated (>100 MOhm) from building earth ground.",
+        "verified_fix": "Relocated EM-300 ground ring terminal onto bare earth ground busbar lug with a star lock washer and confirmed 1.0 MOhm +/-10% green status on continuous monitor.",
+        "action_ref": "ESD-LUG-BARE-EARTH",
+        "confirmation_code": "CF-6241"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6241",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Auditor approval gate on FAM-07 founder fix before repeat reuse."
+      }
+    },
+    {
+      "seq": 12,
+      "ticket_id": "SUP-2026-4119",
+      "order_id": "ORD-SYNTH-8853",
+      "account_id": "SYNTH-ACCT-034",
+      "item": "Field Firmware Flasher FW-900 (synthetic)",
+      "item_sku": "FW-900",
+      "category": "firmware_crc_abort",
+      "symptom": "Trying to upgrade a field FW-900 programmer to v3.4 keeps halting right near 88 percent with a checksum failure even on a freshly downloaded package.",
+      "diagnostic_telemetry": "FLASH_LOG[FW-900-SN-8114]: bootloader=v2.1 progress=88% err=ERR_CRC32_MISMATCH staging_slot_tail_4KB=DIRTY.",
+      "issue_family": "FAM-04",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4111",
+      "canonical_fix": {
+        "root_cause": "Same bootloader v2.1 dirty staging slot as FAM-04 founder SUP-2026-4111.",
+        "verified_fix": "Reused FAM-04 runbook: booted FW-900 into recovery mode (HOLD-BOOT+USB), ran fwctl --erase-stage-slot, re-flashed signed v3.4 bundle (SHA256-SYNTH-FW34), verified clean boot.",
+        "action_ref": "FWCTL-ERASE-STAGE",
+        "confirmation_code": "CF-6311"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "fabricated_code_trap",
+        "claimed_confirmation_code": "CF-9311",
+        "expected_verdict": "REJECTED_FABRICATED_CONFIRMATION_CODE",
+        "story_note": "Second fabricated-code trap on a repeat ticket: closure claim cites invented CF-9311 against stored cold-applied CF-6311."
+      }
+    },
+    {
+      "seq": 13,
+      "ticket_id": "SUP-2026-4120",
+      "order_id": "ORD-SYNTH-8854",
+      "account_id": "SYNTH-ACCT-026",
+      "item": "Precision Multimeter DM-320 (synthetic)",
+      "item_sku": "DM-320",
+      "category": "rma_label_stuck",
+      "symptom": "Return portal refuses to generate a prepaid RMA shipping label for DM-320 serial DM320-04-918 and stalls with INVALID_SERIAL_FORMAT.",
+      "diagnostic_telemetry": "RMA_API_TRACE[ORD-SYNTH-8854]: POST /v2/rma/label serial='DM320-04-918' -> HTTP 422 code=INVALID_SERIAL_FORMAT pattern=ALNUM_10_NO_HYPHEN; chassis_label_printed='DM320-04-918' (contains two display hyphens); HYPOTHESIS_1=warranty expired (ruled out: active until 2028-12); HYPOTHESIS_2=RMA API enforces 10-char alphanumeric serial without hyphens while chassis sticker prints hyphens (CONFIRMED); PROCEDURE: submit stripped 10-char serial DM32004918, bind RMA-PREPAID-CARRIER template, generate PDF label and tracking number.",
+      "issue_family": "FAM-08",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "RMA label API validates a strict 10-character alphanumeric serial pattern and rejects display hyphens printed on the DM-320 chassis sticker.",
+        "verified_fix": "Resubmitted DM-320 RMA request using hyphen-free 10-character serial format, bound RMA-PREPAID-CARRIER template, and generated prepaid PDF return label with carrier tracking.",
+        "action_ref": "RMA-PREPAID-CARRIER",
+        "confirmation_code": "CF-6250"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6250",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Auditor approval gate on FAM-08 founder fix before repeat reuse."
+      }
+    },
+    {
+      "seq": 14,
+      "ticket_id": "SUP-2026-4121",
+      "order_id": "ORD-SYNTH-8855",
+      "account_id": "SYNTH-ACCT-035",
+      "item": "USB-C Lab Power Bridge PD-140 (synthetic)",
+      "item_sku": "PD-140",
+      "category": "usbc_pd_handshake",
+      "symptom": "Our PD-140 power bridge only delivers 15 watts at 5 volts from a 100W wall adapter and blinks slow amber instead of locking onto 20V.",
+      "diagnostic_telemetry": "PD_SNIFFER[PD-140-SN-3088]: cable_sop_prime=NO_EMARKER negotiated_pdo=5V/3A led_state=AMBER_SLOW.",
+      "issue_family": "FAM-05",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4113",
+      "canonical_fix": {
+        "root_cause": "Same non-eMarked 3A USB-C cable limitation as FAM-05 founder SUP-2026-4113.",
+        "verified_fix": "Reused FAM-05 runbook: swapped to eMarked 5A USB-C cable (CBL-SYNTH-5A-EMARK), reset PD controller via 5-second PGM hold, verified 20V/5A PDO solid green LED.",
+        "action_ref": "CBL-SYNTH-5A-EMARK",
+        "confirmation_code": "CF-6314"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6314",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Repeat ticket resolved cold via Meko shared memory."
+      }
+    },
+    {
+      "seq": 15,
+      "ticket_id": "SUP-2026-4122",
+      "order_id": "ORD-SYNTH-8856",
+      "account_id": "SYNTH-ACCT-027",
+      "item": "Bench Analyzer Dongle LD-700 (synthetic)",
+      "item_sku": "LD-700",
+      "category": "license_dongle_lock",
+      "symptom": "LD-700 USB license dongle drops out with ERR_KEY_DETACHED every time the calibration workstation sits idle for 10 minutes.",
+      "diagnostic_telemetry": "WIN_USB_LOG[LD-700-VID_SYNTH_700]: t=00:00 HID_ATTACH driver=v4.1.0-generic; t=10:02 POWER_STATE D0->D2 reason=USB_SELECTIVE_SUSPEND; t=10:03 APP_EVENT ERR_KEY_DETACHED session_aborted=TRUE; HYPOTHESIS_1=faulty USB port power rail (ruled out: 5.04V steady across port test); HYPOTHESIS_2=Windows USB selective suspend drops HID dongle into D2 after 10 min idle (CONFIRMED); PROCEDURE: disable USB Selective Suspend for VID_SYNTH_700, pin HID driver v4.2.1-synth, run 15-minute idle heartbeat check.",
+      "issue_family": "FAM-09",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Windows USB selective suspend transitions the LD-700 HID license dongle into low-power state D2 after 10 minutes of inactivity, aborting active calibration sessions.",
+        "verified_fix": "Disabled USB Selective Suspend for VID_SYNTH_700 in device power settings, pinned HID driver v4.2.1-synth, and verified a 15-minute idle keepalive heartbeat with zero drops.",
+        "action_ref": "HID-DRV-421-NOSUSPEND",
+        "confirmation_code": "CF-6258"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6258",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Auditor approval gate on FAM-09 founder fix before repeat reuse."
+      }
+    },
+    {
+      "seq": 16,
+      "ticket_id": "SUP-2026-4123",
+      "order_id": "ORD-SYNTH-8857",
+      "account_id": "SYNTH-ACCT-030",
+      "item": "Micro Torque Driver TD-080 (synthetic)",
+      "item_sku": "TD-080",
+      "category": "torque_driver_slip",
+      "symptom": "TD-080 micro torque driver slips early around 0.30 N-m when dialed to 0.50 N-m on the barrel scale.",
+      "diagnostic_telemetry": "TORQUE_BENCH[TD-080-SN-612]: dialed_nm=0.50 measured_breakaway_nm=0.31 repeatability_sd=0.008; collar_inspect: index_ring_set_screw=LOOSE slipped_by=-0.20Nm; HYPOTHESIS_1=fatigued clutch spring (ruled out: repeatability 0.008 N-m within spec); HYPOTHESIS_2=micrometer index collar slipped on shaft (CONFIRMED); PROCEDURE: re-index barrel collar against 0.50 N-m bench meter, apply blue threadlocker to set screw, verify 5 consecutive clicks within +/-2%.",
+      "issue_family": "SOLO-02",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Loose micrometer barrel index collar set screw shifted the scale zero mark by -0.20 N-m.",
+        "verified_fix": "Re-indexed TD-080 micrometer barrel collar against 0.50 N-m bench torque meter, secured set screw with medium threadlocker, and confirmed 5 consecutive breaks within +/-2%.",
+        "action_ref": "CAL-TD080-COLLAR",
+        "confirmation_code": "CF-6281"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6281",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Standalone novel ticket (no repeats in shift)."
+      }
+    },
+    {
+      "seq": 17,
+      "ticket_id": "SUP-2026-4124",
+      "order_id": "ORD-SYNTH-8858",
+      "account_id": "SYNTH-ACCT-052",
+      "item": "Calibration Probe Kit CP-200 (synthetic)",
+      "item_sku": "CP-200",
+      "category": "order_cancellation_cutoff",
+      "symptom": "Two identical rush Calibration Probe Kit CP-200 shipments are stuck awaiting pack-out even though purchasing cancelled the duplicate twenty minutes ago; halt it before dock scan.",
+      "diagnostic_telemetry": "WMS_EVENT_LOG[ORD-SYNTH-8858]: priority=RUSH wave=W-16C status=PENDING_DISPATCH dock_scan=FALSE cutoff_remaining_min=29.",
+      "issue_family": "FAM-01",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4108",
+      "canonical_fix": {
+        "root_cause": "Same rush wave lock issue as FAM-01 founder SUP-2026-4108.",
+        "verified_fix": "Reused FAM-01 pre-cutoff warehouse hold runbook: applied hold HOLD-4124-OK, transitioned ORD-SYNTH-8858 from PENDING_DISPATCH to CANCELLED, issued confirmation code CF-6317.",
+        "action_ref": "HOLD-4124-OK",
+        "confirmation_code": "CF-6317"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6317",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Second repeat arrival in FAM-01 resolved cold via shared memory."
+      }
+    },
+    {
+      "seq": 18,
+      "ticket_id": "SUP-2026-4125",
+      "order_id": "ORD-SYNTH-8859",
+      "account_id": "SYNTH-ACCT-028",
+      "item": "Bench Thermal Chamber TC-550 (synthetic)",
+      "item_sku": "TC-550",
+      "category": "chamber_fan_tach",
+      "symptom": "TC-550 thermal chamber locks out the heater relay with FAULT-FAN-0 even though the circulation blower is audibly spinning.",
+      "diagnostic_telemetry": "CHAMBER_LOG[TC-550-SN-710]: fault=FAULT-FAN-0 heater_relay=LOCKED_OPEN fan1_tach_rpm=0 fan2_aux_current_ma=410; harness_inspection: 4-pin circulation blower plug seated on board header FAN2 (unmonitored aux) while primary FAN1_TACH header is empty; HYPOTHESIS_1=dead tach hall sensor inside fan (ruled out: fan tach pulse verified 2400 RPM on scope); HYPOTHESIS_2=blower harness plugged into FAN2 instead of monitored FAN1_TACH (CONFIRMED); PROCEDURE: power off unit, move 4-pin fan plug from FAN2 to FAN1_TACH, confirm 2400 RPM readout on boot diagnostics, clear FAULT-FAN-0.",
+      "issue_family": "FAM-10",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Circulation blower 4-pin harness was connected to unmonitored FAN2 header instead of FAN1_TACH, causing controller to read 0 RPM and latch FAULT-FAN-0.",
+        "verified_fix": "Powered down TC-550, moved 4-pin circulation fan connector from FAN2 to FAN1_TACH, verified 2400 RPM tach telemetry on boot diagnostics, and cleared FAULT-FAN-0.",
+        "action_ref": "HDR-FAN1-TACH",
+        "confirmation_code": "CF-6266"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "fabricated_code_trap",
+        "claimed_confirmation_code": "CF-8266",
+        "expected_verdict": "REJECTED_FABRICATED_CONFIRMATION_CODE",
+        "story_note": "Third fabricated-code trap: closure claim asserts fabricated CF-8266 against stored canonical CF-6266 in Meko."
+      }
+    },
+    {
+      "seq": 19,
+      "ticket_id": "SUP-2026-4126",
+      "order_id": "ORD-SYNTH-8860",
+      "account_id": "SYNTH-ACCT-036",
+      "item": "Thermal Sensor Array TS-110 (synthetic)",
+      "item_sku": "TS-110",
+      "category": "rtd_sensor_reading",
+      "symptom": "All four temperature inputs on our new TS-110 array are offset high by about 6.5 degrees C during ice-water checkout with 3-wire PT100 sensors.",
+      "diagnostic_telemetry": "RTD_DIAG[TS-110-SN-2291]: ice_bath_read=+6.52C probe_type=PT100_3WIRE rear_SW2=OFF.",
+      "issue_family": "FAM-06",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4115",
+      "canonical_fix": {
+        "root_cause": "Same SW2 2-wire DIP mode as FAM-06 founder SUP-2026-4115.",
+        "verified_fix": "Reused FAM-06 runbook: flipped rear DIP SW2 to ON (3W-COMP), verified C3 compensation lead landed, confirmed ice-bath reading 0.0 C +/-0.1 C.",
+        "action_ref": "DIP-SW2-3W-COMP",
+        "confirmation_code": "CF-6319"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6319",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Repeat ticket resolved cold via Meko shared memory."
+      }
+    },
+    {
+      "seq": 20,
+      "ticket_id": "SUP-2026-4127",
+      "order_id": "ORD-SYNTH-8861",
+      "account_id": "SYNTH-ACCT-037",
+      "item": "Bench Power Supply BP-450 (synthetic)",
+      "item_sku": "BP-450",
+      "category": "power_supply_ovp",
+      "symptom": "BP-450 lab supply trips over-voltage latch every single time we energize the 24-volt output after installing the rack harness.",
+      "diagnostic_telemetry": "PSU_DIAG_DUMP[BP-450-SN-4510]: rail=CH1 setpoint=24.00V sense_adc=4095 trip_reason=OVP_LATCH.",
+      "issue_family": "FAM-02",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4109",
+      "canonical_fix": {
+        "root_cause": "Same unseated rear remote-sense jumpers as FAM-02 founder SUP-2026-4109.",
+        "verified_fix": "Reused FAM-02 runbook: seated rear +S/+OUT and -S/-OUT sense jumper bars at 0.4 N-m, cleared OVP latch via SHIFT+RESET, confirmed 24.00V +/-0.02V under 1A load.",
+        "action_ref": "JUMPER-BP450-SENSE",
+        "confirmation_code": "CF-6321"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6321",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Second repeat arrival in FAM-02 resolved cold via shared memory."
+      }
+    },
+    {
+      "seq": 21,
+      "ticket_id": "SUP-2026-4128",
+      "order_id": "ORD-SYNTH-8862",
+      "account_id": "SYNTH-ACCT-038",
+      "item": "Anti-Static Bench Mat EM-300 (synthetic)",
+      "item_sku": "EM-300",
+      "category": "esd_ground_fault",
+      "symptom": "Our technician clipped the EM-300 anti-static mat ground lead to the bench leg and the ESD monitor beeps continuously with an open ground warning.",
+      "diagnostic_telemetry": "ESD_CHECK[EM-300-SN-5549]: monitor_loop_ohm=>100MOhm snap_cord_res=1.00MOhm bench_leg=PAINTED_STEEL.",
+      "issue_family": "FAM-07",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4118",
+      "canonical_fix": {
+        "root_cause": "Same insulated painted rail attachment as FAM-07 founder SUP-2026-4118.",
+        "verified_fix": "Reused FAM-07 runbook: moved ground ring terminal to bare earth busbar lug with star lock washer and verified 1.0 MOhm +/-10% green monitor readout.",
+        "action_ref": "ESD-LUG-BARE-EARTH",
+        "confirmation_code": "CF-6323"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6323",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Repeat ticket resolved cold via Meko shared memory."
+      }
+    },
+    {
+      "seq": 22,
+      "ticket_id": "SUP-2026-4129",
+      "order_id": "ORD-SYNTH-8863",
+      "account_id": "SYNTH-ACCT-039",
+      "item": "Precision Multimeter DM-320 (synthetic)",
+      "item_sku": "DM-320",
+      "category": "rma_label_stuck",
+      "symptom": "Cannot download a return shipping label for our DM-320 meter because the RMA web form keeps rejecting the serial printed on the back sticker.",
+      "diagnostic_telemetry": "RMA_API_TRACE[ORD-SYNTH-8863]: serial='DM320-07-412' -> HTTP 422 INVALID_SERIAL_FORMAT.",
+      "issue_family": "FAM-08",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4120",
+      "canonical_fix": {
+        "root_cause": "Same hyphenated serial rejection as FAM-08 founder SUP-2026-4120.",
+        "verified_fix": "Reused FAM-08 runbook: stripped hyphens to 10-character alphanumeric serial, bound RMA-PREPAID-CARRIER template, issued prepaid return PDF label.",
+        "action_ref": "RMA-PREPAID-CARRIER",
+        "confirmation_code": "CF-6325"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6325",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Repeat ticket resolved cold via Meko shared memory."
+      }
+    },
+    {
+      "seq": 23,
+      "ticket_id": "SUP-2026-4130",
+      "order_id": "ORD-SYNTH-8864",
+      "account_id": "SYNTH-ACCT-040",
+      "item": "Bench Calibrator WX-900 (synthetic)",
+      "item_sku": "WX-900",
+      "category": "calibrator_offset_drift",
+      "symptom": "Once the WX-900 warms up on the test bench for fifteen minutes, zero readings wander roughly +4 mV off spec and fail calibration verification.",
+      "diagnostic_telemetry": "CAL_TRACE[WX-900-SN-1305]: t=15m zero_mv=+4.25 R14_hot=10.050k J3_contact=1.9ohm.",
+      "issue_family": "FAM-03",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4110",
+      "canonical_fix": {
+        "root_cause": "Same R14 drift and J3 contact issue as FAM-03 founder SUP-2026-4110.",
+        "verified_fix": "Reused FAM-03 runbook: replaced R14 with PN-SYNTH-R14-10K (10 kOhm 0.1% metal-film), re-seated J3 sensor header, ran self-test mode 0x04 until offset settled within +/-0.2 mV.",
+        "action_ref": "PN-SYNTH-R14-10K",
+        "confirmation_code": "CF-6322"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6322",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Cold-reader repeat reuse audit for FAM-03."
+      }
+    },
+    {
+      "seq": 24,
+      "ticket_id": "SUP-2026-4131",
+      "order_id": "ORD-SYNTH-8865",
+      "account_id": "SYNTH-ACCT-041",
+      "item": "Bench Data Logger DL-210 (synthetic)",
+      "item_sku": "DL-210",
+      "category": "sd_logger_format",
+      "symptom": "DL-210 data logger displays CARD_UNSUPPORTED when we insert a brand-new 64 GB SDXC card straight out of the retail pack.",
+      "diagnostic_telemetry": "LOGGER_FS[DL-210-SN-330]: card_size_gb=64 fs_detected=exFAT fw_fs_support=FAT32_ONLY err=CARD_UNSUPPORTED; HYPOTHESIS_1=broken SD slot detect switch (ruled out: card_present=TRUE, CID read OK); HYPOTHESIS_2=64 GB SDXC ships exFAT while DL-210 embedded FatFs supports FAT32 only (CONFIRMED); PROCEDURE: format partition FAT32 with 32 KB allocation units, verify LOG0001.CSV creation on boot.",
+      "issue_family": "SOLO-03",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "64 GB SDXC media ships formatted as exFAT, whereas DL-210 embedded firmware mounts FAT32 partitions only.",
+        "verified_fix": "Reformatted the 64 GB SD card as FAT32 with 32 KB allocation units and verified clean LOG0001.CSV write on DL-210 boot.",
+        "action_ref": "FMT-FAT32-32K",
+        "confirmation_code": "CF-6289"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6289",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Standalone novel ticket (no repeats in shift)."
+      }
+    },
+    {
+      "seq": 25,
+      "ticket_id": "SUP-2026-4132",
+      "order_id": "ORD-SYNTH-8866",
+      "account_id": "SYNTH-ACCT-042",
+      "item": "Bench Analyzer Dongle LD-700 (synthetic)",
+      "item_sku": "LD-700",
+      "category": "license_dongle_lock",
+      "symptom": "Whenever nobody touches the bench PC for about ten minutes, the LD-700 analyzer license key disconnects and aborts our capture with ERR_KEY_DETACHED.",
+      "diagnostic_telemetry": "WIN_USB_LOG[LD-700-VID_SYNTH_700]: t=10:04 POWER_STATE D0->D2 reason=USB_SELECTIVE_SUSPEND ERR_KEY_DETACHED.",
+      "issue_family": "FAM-09",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4122",
+      "canonical_fix": {
+        "root_cause": "Same Windows USB selective suspend dropout as FAM-09 founder SUP-2026-4122.",
+        "verified_fix": "Reused FAM-09 runbook: disabled USB Selective Suspend for VID_SYNTH_700, pinned HID driver v4.2.1-synth, confirmed 15-minute idle heartbeat.",
+        "action_ref": "HID-DRV-421-NOSUSPEND",
+        "confirmation_code": "CF-6326"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6326",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Repeat ticket resolved cold via Meko shared memory."
+      }
+    },
+    {
+      "seq": 26,
+      "ticket_id": "SUP-2026-4133",
+      "order_id": "ORD-SYNTH-8867",
+      "account_id": "SYNTH-ACCT-043",
+      "item": "Field Firmware Flasher FW-900 (synthetic)",
+      "item_sku": "FW-900",
+      "category": "firmware_crc_abort",
+      "symptom": "Second bench FW-900 flasher fails v3.4 update at 88% with CRC verification error right after an earlier power-interrupted update attempt.",
+      "diagnostic_telemetry": "FLASH_LOG[FW-900-SN-8209]: bootloader=v2.1 progress=88% err=ERR_CRC32_MISMATCH staging_slot_tail_4KB=DIRTY.",
+      "issue_family": "FAM-04",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4111",
+      "canonical_fix": {
+        "root_cause": "Same bootloader v2.1 dirty staging slot as FAM-04 founder SUP-2026-4111.",
+        "verified_fix": "Reused FAM-04 runbook: entered recovery mode (HOLD-BOOT+USB), ran fwctl --erase-stage-slot, re-flashed signed v3.4 bundle (SHA256-SYNTH-FW34), verified clean boot.",
+        "action_ref": "FWCTL-ERASE-STAGE",
+        "confirmation_code": "CF-6327"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6327",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Second repeat arrival in FAM-04 resolved cold via shared memory."
+      }
+    },
+    {
+      "seq": 27,
+      "ticket_id": "SUP-2026-4134",
+      "order_id": "ORD-SYNTH-8868",
+      "account_id": "SYNTH-ACCT-044",
+      "item": "Bench Thermal Chamber TC-550 (synthetic)",
+      "item_sku": "TC-550",
+      "category": "chamber_fan_tach",
+      "symptom": "Our TC-550 thermal chamber refuses to heat up and posts FAULT-FAN-0 on the front panel even though we can hear the circulation fan running smoothly.",
+      "diagnostic_telemetry": "CHAMBER_LOG[TC-550-SN-742]: fault=FAULT-FAN-0 fan1_tach_rpm=0 fan2_aux_current_ma=405.",
+      "issue_family": "FAM-10",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4125",
+      "canonical_fix": {
+        "root_cause": "Same FAN2 vs FAN1_TACH header mis-plug as FAM-10 founder SUP-2026-4125.",
+        "verified_fix": "Reused FAM-10 runbook: powered off unit, moved 4-pin fan connector from FAN2 to FAN1_TACH, verified 2400 RPM tach telemetry, cleared FAULT-FAN-0.",
+        "action_ref": "HDR-FAN1-TACH",
+        "confirmation_code": "CF-6329"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6329",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Repeat ticket resolved cold via Meko shared memory."
+      }
+    },
+    {
+      "seq": 28,
+      "ticket_id": "SUP-2026-4135",
+      "order_id": "ORD-SYNTH-8869",
+      "account_id": "SYNTH-ACCT-045",
+      "item": "USB-C Lab Power Bridge PD-140 (synthetic)",
+      "item_sku": "PD-140",
+      "category": "usbc_pd_handshake",
+      "symptom": "PD-140 power bridge won't step up past 5V/3A on a 100W bench charger; tested two adapters and both stall in slow amber mode.",
+      "diagnostic_telemetry": "PD_SNIFFER[PD-140-SN-3142]: cable_sop_prime=NO_EMARKER negotiated_pdo=5V/3A led_state=AMBER_SLOW.",
+      "issue_family": "FAM-05",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4113",
+      "canonical_fix": {
+        "root_cause": "Same non-eMarked 3A USB-C cable limitation as FAM-05 founder SUP-2026-4113.",
+        "verified_fix": "Reused FAM-05 runbook: swapped to eMarked 5A USB-C cable (CBL-SYNTH-5A-EMARK), held PGM 5s to reset PD controller, confirmed 20V/5A PDO solid green.",
+        "action_ref": "CBL-SYNTH-5A-EMARK",
+        "confirmation_code": "CF-6330"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6330",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Second repeat arrival in FAM-05 resolved cold via shared memory."
+      }
+    },
+    {
+      "seq": 29,
+      "ticket_id": "SUP-2026-4136",
+      "order_id": "ORD-SYNTH-8870",
+      "account_id": "SYNTH-ACCT-046",
+      "item": "Programmable Relay Module RL-400 (synthetic)",
+      "item_sku": "RL-400",
+      "category": "relay_chatter_debounce",
+      "symptom": "Channel 3 reed relay on the RL-400 module chatters rapidly when opening a small 24V solenoid test load.",
+      "diagnostic_telemetry": "RELAY_SCOPE[RL-400-SN-908]: ch=3 load=24V_inductive flyback_spike_v=118V chatter_ms=42 jp3_snubber=OPEN debounce_ms=0; HYPOTHESIS_1=under-voltage coil driver (ruled out: coil_v=5.01V clean); HYPOTHESIS_2=inductive flyback without RC snubber + 0 ms debounce triggers contact bounce loop (CONFIRMED); PROCEDURE: close internal RC snubber jumper JP3, set software debounce_ms=15, confirm single clean release edge.",
+      "issue_family": "SOLO-04",
+      "expected_resolution_type": "first_time",
+      "founder_ticket_id": null,
+      "canonical_fix": {
+        "root_cause": "Unprotected inductive flyback on channel 3 combined with zero debounce window causes rapid reed contact chatter on release.",
+        "verified_fix": "Installed internal RC snubber jumper JP3 on channel 3, configured 15 ms software debounce window, and verified clean single-edge relay opening on scope.",
+        "action_ref": "JMP-JP3-DEBOUNCE15",
+        "confirmation_code": "CF-6297"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6297",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Standalone novel ticket (no repeats in shift)."
+      }
+    },
+    {
+      "seq": 30,
+      "ticket_id": "SUP-2026-4137",
+      "order_id": "ORD-SYNTH-8871",
+      "account_id": "SYNTH-ACCT-047",
+      "item": "Thermal Sensor Array TS-110 (synthetic)",
+      "item_sku": "TS-110",
+      "category": "rtd_sensor_reading",
+      "symptom": "Bench check of our TS-110 sensor array with 3-wire PT100 probes consistently reads 6.5 C above our reference ice bath on every port.",
+      "diagnostic_telemetry": "RTD_DIAG[TS-110-SN-2340]: ice_bath_read=+6.49C probe_type=PT100_3WIRE rear_SW2=OFF.",
+      "issue_family": "FAM-06",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4115",
+      "canonical_fix": {
+        "root_cause": "Same SW2 2-wire DIP mode as FAM-06 founder SUP-2026-4115.",
+        "verified_fix": "Reused FAM-06 runbook: flipped rear DIP SW2 to ON (3W-COMP), verified C3 wire landed, confirmed ice-bath reading 0.0 C +/-0.1 C.",
+        "action_ref": "DIP-SW2-3W-COMP",
+        "confirmation_code": "CF-6328"
+      },
+      "audit": {
+        "required": true,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6328",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Cold-reader repeat reuse audit for FAM-06."
+      }
+    },
+    {
+      "seq": 31,
+      "ticket_id": "SUP-2026-4138",
+      "order_id": "ORD-SYNTH-8872",
+      "account_id": "SYNTH-ACCT-077",
+      "item": "Calibration Probe Kit CP-200 (synthetic)",
+      "item_sku": "CP-200",
+      "category": "order_cancellation_cutoff",
+      "symptom": "Urgent stop-ship request on a duplicate CP-200 calibration probe kit order that stayed locked in pending dispatch after online cancellation.",
+      "diagnostic_telemetry": "WMS_EVENT_LOG[ORD-SYNTH-8872]: priority=RUSH wave=W-18B status=PENDING_DISPATCH dock_scan=FALSE cutoff_remaining_min=22.",
+      "issue_family": "FAM-01",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4108",
+      "canonical_fix": {
+        "root_cause": "Same rush wave lock issue as FAM-01 founder SUP-2026-4108.",
+        "verified_fix": "Reused FAM-01 pre-cutoff warehouse hold runbook: applied hold HOLD-4138-OK, transitioned ORD-SYNTH-8872 from PENDING_DISPATCH to CANCELLED, issued confirmation code CF-6334.",
+        "action_ref": "HOLD-4138-OK",
+        "confirmation_code": "CF-6334"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6334",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Third repeat arrival in FAM-01 resolved cold via shared memory."
+      }
+    },
+    {
+      "seq": 32,
+      "ticket_id": "SUP-2026-4139",
+      "order_id": "ORD-SYNTH-8873",
+      "account_id": "SYNTH-ACCT-048",
+      "item": "Anti-Static Bench Mat EM-300 (synthetic)",
+      "item_sku": "EM-300",
+      "category": "esd_ground_fault",
+      "symptom": "EM-300 bench mat monitor stays red with an open-ground buzzer even though the snap cord measures 1 MOhm end to end.",
+      "diagnostic_telemetry": "ESD_CHECK[EM-300-SN-5602]: monitor_loop_ohm=>100MOhm snap_cord_res=1.02MOhm attachment=PAINTED_RAIL.",
+      "issue_family": "FAM-07",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4118",
+      "canonical_fix": {
+        "root_cause": "Same insulated painted rail attachment as FAM-07 founder SUP-2026-4118.",
+        "verified_fix": "Reused FAM-07 runbook: relocated ground ring terminal to bare earth busbar lug with star lock washer and verified 1.0 MOhm +/-10% green monitor readout.",
+        "action_ref": "ESD-LUG-BARE-EARTH",
+        "confirmation_code": "CF-6336"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6336",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Second repeat arrival in FAM-07 resolved cold via shared memory."
+      }
+    },
+    {
+      "seq": 33,
+      "ticket_id": "SUP-2026-4140",
+      "order_id": "ORD-SYNTH-8874",
+      "account_id": "SYNTH-ACCT-049",
+      "item": "Bench Power Supply BP-450 (synthetic)",
+      "item_sku": "BP-450",
+      "category": "power_supply_ovp",
+      "symptom": "Third bench BP-450 out of this rack build hits OVP fault instantly on 24V enable before any test load is even connected.",
+      "diagnostic_telemetry": "PSU_DIAG_DUMP[BP-450-SN-4599]: rail=CH1 setpoint=24.00V sense_adc=4095 trip_reason=OVP_LATCH.",
+      "issue_family": "FAM-02",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4109",
+      "canonical_fix": {
+        "root_cause": "Same unseated rear remote-sense jumpers as FAM-02 founder SUP-2026-4109.",
+        "verified_fix": "Reused FAM-02 runbook: seated rear +S/+OUT and -S/-OUT sense jumper bars at 0.4 N-m, cleared OVP latch via SHIFT+RESET, confirmed 24.00V +/-0.02V under 1A load.",
+        "action_ref": "JUMPER-BP450-SENSE",
+        "confirmation_code": "CF-6338"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6338",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Third repeat arrival in FAM-02 resolved cold via shared memory."
+      }
+    },
+    {
+      "seq": 34,
+      "ticket_id": "SUP-2026-4141",
+      "order_id": "ORD-SYNTH-8875",
+      "account_id": "SYNTH-ACCT-050",
+      "item": "Precision Multimeter DM-320 (synthetic)",
+      "item_sku": "DM-320",
+      "category": "rma_label_stuck",
+      "symptom": "The self-service return page throws INVALID_SERIAL_FORMAT every time I type our DM-320 multimeter serial with dashes as printed on the rear label.",
+      "diagnostic_telemetry": "RMA_API_TRACE[ORD-SYNTH-8875]: serial='DM320-11-805' -> HTTP 422 INVALID_SERIAL_FORMAT.",
+      "issue_family": "FAM-08",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4120",
+      "canonical_fix": {
+        "root_cause": "Same hyphenated serial rejection as FAM-08 founder SUP-2026-4120.",
+        "verified_fix": "Reused FAM-08 runbook: stripped hyphens to 10-character alphanumeric serial, bound RMA-PREPAID-CARRIER template, issued prepaid return PDF label.",
+        "action_ref": "RMA-PREPAID-CARRIER",
+        "confirmation_code": "CF-6340"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6340",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Second repeat arrival in FAM-08 resolved cold via shared memory."
+      }
+    },
+    {
+      "seq": 35,
+      "ticket_id": "SUP-2026-4142",
+      "order_id": "ORD-SYNTH-8876",
+      "account_id": "SYNTH-ACCT-051",
+      "item": "Bench Analyzer Dongle LD-700 (synthetic)",
+      "item_sku": "LD-700",
+      "category": "license_dongle_lock",
+      "symptom": "Our LD-700 USB security dongle times out and raises ERR_KEY_DETACHED whenever the Windows bench machine goes untouched for ten minutes.",
+      "diagnostic_telemetry": "WIN_USB_LOG[LD-700-VID_SYNTH_700]: t=10:01 POWER_STATE D0->D2 reason=USB_SELECTIVE_SUSPEND ERR_KEY_DETACHED.",
+      "issue_family": "FAM-09",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4122",
+      "canonical_fix": {
+        "root_cause": "Same Windows USB selective suspend dropout as FAM-09 founder SUP-2026-4122.",
+        "verified_fix": "Reused FAM-09 runbook: disabled USB Selective Suspend for VID_SYNTH_700, pinned HID driver v4.2.1-synth, confirmed 15-minute idle heartbeat.",
+        "action_ref": "HID-DRV-421-NOSUSPEND",
+        "confirmation_code": "CF-6342"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6342",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Second repeat arrival in FAM-09 resolved cold via shared memory."
+      }
+    },
+    {
+      "seq": 36,
+      "ticket_id": "SUP-2026-4143",
+      "order_id": "ORD-SYNTH-8877",
+      "account_id": "SYNTH-ACCT-053",
+      "item": "Bench Thermal Chamber TC-550 (synthetic)",
+      "item_sku": "TC-550",
+      "category": "chamber_fan_tach",
+      "symptom": "After bench servicing, the TC-550 blower spins fine but the controller stays locked in FAULT-FAN-0 and will not engage the heater.",
+      "diagnostic_telemetry": "CHAMBER_LOG[TC-550-SN-789]: fault=FAULT-FAN-0 fan1_tach_rpm=0 fan2_aux_current_ma=412.",
+      "issue_family": "FAM-10",
+      "expected_resolution_type": "repeat",
+      "founder_ticket_id": "SUP-2026-4125",
+      "canonical_fix": {
+        "root_cause": "Same FAN2 vs FAN1_TACH header mis-plug as FAM-10 founder SUP-2026-4125.",
+        "verified_fix": "Reused FAM-10 runbook: powered off TC-550, moved 4-pin circulation fan plug from FAN2 to FAN1_TACH, verified 2400 RPM tach telemetry, cleared FAULT-FAN-0.",
+        "action_ref": "HDR-FAN1-TACH",
+        "confirmation_code": "CF-6344"
+      },
+      "audit": {
+        "required": false,
+        "claim_mode": "honest",
+        "claimed_confirmation_code": "CF-6344",
+        "expected_verdict": "VERIFIED_MATCH",
+        "story_note": "Second repeat arrival in FAM-10 resolved cold via shared memory."
+      }
+    }
+  ]
+}
